@@ -23,12 +23,12 @@ namespace render {
             ADisplayOption(ADisplayOption&&) = delete;
             ADisplayOption& operator=(ADisplayOption&&) = delete;
 
-            [[nodiscard]] bool is2D() const final;
+            [[nodiscard]] bool is2D() const final { return this->_layer == Layer::SCREEN_2D; }
 
-            [[nodiscard]] bool isEnabled() const final;
+            [[nodiscard]] bool isEnabled() const final { return this->_enabled; }
             void setEnabled(bool enabled) final;
 
-            [[nodiscard]] std::vector<common::DisplayOptionParam> params() const final;
+            [[nodiscard]] std::vector<common::DisplayOptionParam> getParams() const final;
             void setParams(const std::vector<common::DisplayOptionParam>& params) final;
 
             [[nodiscard]] common::DisplayOption toDisplayOption(common::DisplayOptionId id) const final;
@@ -39,7 +39,7 @@ namespace render {
             /**
              * @brief Expose a member of the option as a tunable parameter
              *
-             * @param target the member read by params() and written by setParams()
+             * @param target the member read by getParams() and written by setParams()
              * @param sanitize optional correction applied to the value sent by the UI (e.g. a lower bound)
              */
             template <typename T>

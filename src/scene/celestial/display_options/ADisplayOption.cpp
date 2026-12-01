@@ -5,16 +5,6 @@ render::ADisplayOption::ADisplayOption(const std::string_view name, const std::s
     _name(name), _description(description), _layer(layer), _enabled(DEFAULT_ENABLED), _params()
 {}
 
-bool render::ADisplayOption::is2D() const
-{
-    return this->_layer == Layer::SCREEN_2D;
-}
-
-bool render::ADisplayOption::isEnabled() const
-{
-    return this->_enabled;
-}
-
 void render::ADisplayOption::setEnabled(const bool enabled)
 {
     if (this->_enabled == enabled) {
@@ -22,13 +12,12 @@ void render::ADisplayOption::setEnabled(const bool enabled)
     }
     this->_enabled = enabled;
 
-    // Restart from scratch so a trail doesn't join its old and new points
-    if (enabled) {
+    if (!enabled) {
         this->reset();
     }
 }
 
-std::vector<common::DisplayOptionParam> render::ADisplayOption::params() const
+std::vector<common::DisplayOptionParam> render::ADisplayOption::getParams() const
 {
     std::vector<common::DisplayOptionParam> params;
 
@@ -58,6 +47,6 @@ common::DisplayOption render::ADisplayOption::toDisplayOption(const common::Disp
         .enabled = this->_enabled,
         .name = this->_name,
         .description = this->_description,
-        .params = this->params(),
+        .params = this->getParams(),
     };
 }

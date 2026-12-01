@@ -24,7 +24,7 @@ namespace render {
             [[nodiscard]] virtual bool isEnabled() const = 0;
             virtual void setEnabled(bool enabled) = 0;
 
-            [[nodiscard]] virtual std::vector<common::DisplayOptionParam> params() const = 0;
+            [[nodiscard]] virtual std::vector<common::DisplayOptionParam> getParams() const = 0;
             virtual void setParams(const std::vector<common::DisplayOptionParam>& params) = 0;
 
             [[nodiscard]] virtual common::DisplayOption toDisplayOption(common::DisplayOptionId id) const = 0;
