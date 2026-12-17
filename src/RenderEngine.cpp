@@ -1,6 +1,7 @@
 #include "RenderEngine.hpp"
 #include "RenderActions.hpp"
 #include "RenderTypes.hpp"
+#include <variant>
 
 render::RenderEngine::RenderEngine() :
     _running(false), _drawUI(true), _renderer(std::make_shared<GLRenderer>()), _scene(nullptr)
@@ -60,11 +61,22 @@ void render::RenderEngine::updateBodies(const common::SpecificDataRender& data)
     }
 }
 
-void render::RenderEngine::syncUIData(const common::SpecificDataUI& data)
+void render::RenderEngine::handleCommand(const common::RenderCommand& command)
 {
-    if (this->_scene) {
-        this->_scene->syncUIData(data);
+    if (!this->_scene) {
+        return;
     }
+    std::visit([this](const auto& value) { this->_apply(value); }, command);
+}
+
+void render::RenderEngine::_apply(const common::FollowBody& command)
+{
+    this->_scene->follow(command.id);
+}
+
+void render::RenderEngine::_refreshPublished()
+{
+    this->_published.followedBody = this->_scene->followedBody();
 }
 
 void render::RenderEngine::update()
@@ -78,6 +90,7 @@ void render::RenderEngine::update()
     }
 
     this->_scene->update();
+    this->_refreshPublished();
 }
 
 void render::RenderEngine::render(std::function<void()> uiRender)

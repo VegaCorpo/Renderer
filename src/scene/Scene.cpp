@@ -37,11 +37,26 @@ void render::Scene::updateBodies(const common::SpecificDataRender& data)
     }
 }
 
-void render::Scene::syncUIData(const common::SpecificDataUI& data)
+void render::Scene::follow(const std::optional<std::size_t> entity)
 {
-    if (this->_camera) {
-        this->_camera->follow(data.camFocusEnt);
+    if (!this->_camera || !this->_celestialManager) {
+        return;
     }
+    if (!entity) {
+        this->_camera->follow();
+        return;
+    }
+    if (this->_celestialManager->getBodyBounds(*entity)) {
+        this->_camera->follow(*entity);
+    }
+}
+
+std::optional<std::size_t> render::Scene::followedBody() const
+{
+    if (!this->_camera || !this->_camera->isFollowing()) {
+        return std::nullopt;
+    }
+    return this->_camera->getFollowedEntity();
 }
 
 std::vector<common::DisplayOption> render::Scene::getDisplayOptions() const

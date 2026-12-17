@@ -26,18 +26,27 @@ namespace render {
             void handleActions(std::queue<common::InputAction>& actions) override;
 
             void syncIn(const common::WorldState& world) override;
-            void syncUIData(const common::SpecificDataUI& data) override;
+            void handleCommand(const common::RenderCommand& command) override;
+            [[nodiscard]] const common::PublishedDataRender& publishDataRender() const override
+            {
+                return this->_published;
+            }
             void updateBodies(const common::SpecificDataRender& data) override;
             void update() override;
 
             void render(std::function<void()> uiRender) override;
 
         private:
+            void _apply(const common::FollowBody& command);
+            void _refreshPublished();
+
             bool _running;
             bool _drawUI;
 
             std::shared_ptr<GLRenderer> _renderer;
 
             std::unique_ptr<Scene> _scene;
+
+            common::PublishedDataRender _published;
     };
 } // namespace render

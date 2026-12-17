@@ -2,6 +2,7 @@
 
 #include <functional>
 #include <memory>
+#include <optional>
 #include <types/types.hpp>
 #include <types/World.hpp>
 #include <unordered_map>
@@ -20,7 +21,8 @@ namespace render {
             void handleAction(const common::InputAction& action);
 
             void syncIn(const common::WorldState& world);
-            void syncUIData(const common::SpecificDataUI& data);
+            void follow(std::optional<std::size_t> entity);
+            [[nodiscard]] std::optional<std::size_t> followedBody() const;
             void updateBodies(const common::SpecificDataRender& data);
             void update();
 
